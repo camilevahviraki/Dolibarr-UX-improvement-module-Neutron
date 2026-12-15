@@ -44,3 +44,4 @@
 - Widgets and charts find the variables of the theme: the home page no longer fails on "Tickets by type".
 - Home page cards: titles without capitals, smaller links and darker colors.
 - Login page: a dark band behind a centered card, with labelled fields and a visible show password button.
+- Required fields: found by their label class or their required attribute, marked with a red asterisk, and a legend above the form.
