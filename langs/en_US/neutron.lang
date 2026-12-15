@@ -16,6 +16,11 @@ NeutronShowModules = Show all modules
 NeutronTabs = Tabs
 NeutronTabsTitle = Tabs of this record
 
+# Switches
+NeutronSwitchFailed = The change could not be done.
+NeutronSwitchingOn = Switching on...
+NeutronSwitchingOff = Switching off...
+
 # Select lists
 NeutronNothingSelected = Nothing selected
 
