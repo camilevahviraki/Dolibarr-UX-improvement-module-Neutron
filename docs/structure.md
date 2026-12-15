@@ -31,6 +31,7 @@ htdocs/custom/neutron/
 │       │   ├── tabs-sheet.css                 tablets and phones: tabs in a sheet from the bottom
 │       │   ├── tables.css                     lists, headers, checkboxes, pagination, scrollbars
 │       │   ├── forms.css                      fields, selects, radios, dates
+│       │   ├── switches.css                   switch being changed in the background
 │       │   ├── record.css                     record cards
 │       │   ├── cards.css                      boxes and setup cards
 │       │   ├── popups.css                     tooltips, notifications, messages, dialogs
@@ -69,6 +70,8 @@ htdocs/custom/neutron/
 │   └── tooltip-pointer.js            tooltips placed under or over their element, with a pointer
 ├── js/forms/
 │   └── blank-choice.js               marks the blank choice of lists, which gets a text
+├── js/switches/
+│   └── background-switch.js          on/off switch links done in the background
 ├── fonts/                            Poppins and its license
 ├── img/                              images of the module
 ├── admin/
