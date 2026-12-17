@@ -44,3 +44,5 @@
 - Widgets and charts find the variables of the theme: the home page no longer fails on "Tickets by type".
 - Home page cards: titles without capitals, smaller links and darker colors.
 - Login page: a dark band behind a centered card, with labelled fields and a visible show password button.
+- Lists: searches are sent by the address (no resubmit question on refresh), the filters stay in the address, and searching, sorting, paging and clearing filters reload only the list; back and forward work.
+- Forms (create, edit, confirmations) are sent in the background: the page of the server replaces the content with its messages and errors, a file sent by the server is saved, and a failure shows a message.
