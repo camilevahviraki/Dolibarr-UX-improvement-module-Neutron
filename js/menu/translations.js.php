@@ -58,6 +58,7 @@ $keys = array(
 	'showModules' => 'NeutronShowModules',
 	'tabs' => 'NeutronTabs',
 	'tabsTitle' => 'NeutronTabsTitle',
+	'actionFailed' => 'NeutronActionFailed',
 );
 $texts = array();
 foreach ($keys as $name => $key) {
