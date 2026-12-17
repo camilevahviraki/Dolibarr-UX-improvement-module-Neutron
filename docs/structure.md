@@ -62,6 +62,8 @@ htdocs/custom/neutron/
 │   ├── highlight-current-page.js     highlight of the current page
 │   ├── collapsible-sections.js       section arrows and sub entries
 │   ├── sidebar-open-close.js         open, icon bar, hover preview, saved state, drawer
+│   ├── long-labels.js                one line labels, fade and tooltip when wider than the menu
+│   ├── rail-flyout.js                entries of a section shown beside the icon bar
 │   └── modules-sheet.js              tablets and phones: modules in a sheet from the bottom
 ├── js/tabs/
 │   └── tabs-sheet.js                 tablets and phones: tabs in a sheet from the bottom
