@@ -16,6 +16,9 @@ NeutronShowModules = Show all modules
 NeutronTabs = Tabs
 NeutronTabsTitle = Tabs of this record
 
+# Forms
+NeutronActionFailed = The action could not be done.
+
 # Select lists
 NeutronNothingSelected = Nothing selected
 
