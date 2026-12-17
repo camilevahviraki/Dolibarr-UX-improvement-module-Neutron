@@ -50,6 +50,8 @@ class modNeutron extends DolibarrModules
 				'/neutron/js/menu/highlight-current-page.js',
 				'/neutron/js/menu/collapsible-sections.js',
 				'/neutron/js/menu/sidebar-open-close.js',
+				'/neutron/js/menu/long-labels.js',
+				'/neutron/js/menu/rail-flyout.js',
 				'/neutron/js/menu/modules-sheet.js',
 				'/neutron/js/tabs/tabs-sheet.js',
 				'/neutron/js/tooltips/tooltip-pointer.js',
