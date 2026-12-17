@@ -31,6 +31,7 @@ htdocs/custom/neutron/
 │       │   ├── tabs-sheet.css                 tablets and phones: tabs in a sheet from the bottom
 │       │   ├── tables.css                     lists, headers, checkboxes, pagination, scrollbars
 │       │   ├── forms.css                      fields, selects, radios, dates
+│       │   ├── reload-content.css              content area while it is being reloaded
 │       │   ├── record.css                     record cards
 │       │   ├── cards.css                      boxes and setup cards
 │       │   ├── popups.css                     tooltips, notifications, messages, dialogs
@@ -68,7 +69,12 @@ htdocs/custom/neutron/
 ├── js/tooltips/
 │   └── tooltip-pointer.js            tooltips placed under or over their element, with a pointer
 ├── js/forms/
-│   └── blank-choice.js               marks the blank choice of lists, which gets a text
+│   ├── blank-choice.js               marks the blank choice of lists, which gets a text
+│   └── form-submit.js                sends forms in the background and shows the page of the server
+├── js/ajax/
+│   └── reload-content.js              loads a page in the background and replaces only the content area
+├── js/lists/
+│   └── list-search.js                list searches, sorting and paging without a full reload
 ├── fonts/                            Poppins and its license
 ├── img/                              images of the module
 ├── admin/
