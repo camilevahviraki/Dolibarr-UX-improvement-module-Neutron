@@ -54,6 +54,9 @@ class modNeutron extends DolibarrModules
 				'/neutron/js/tabs/tabs-sheet.js',
 				'/neutron/js/tooltips/tooltip-pointer.js',
 				'/neutron/js/forms/blank-choice.js',
+				'/neutron/js/ajax/reload-content.js',
+				'/neutron/js/lists/list-search.js',
+				'/neutron/js/forms/form-submit.js',
 			),
 		);
 
