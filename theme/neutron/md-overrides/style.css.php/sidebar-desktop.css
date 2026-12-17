@@ -74,6 +74,25 @@
 	html body.sidebar-collapse.n-menu-peek .side-nav div.vmenu > :nth-child(3) :is(.menu_titre, .menu_contenu) { animation-delay: .16s; }
 	html body.sidebar-collapse.n-menu-peek .side-nav div.vmenu > :nth-child(n+4) :is(.menu_titre, .menu_contenu) { animation-delay: .2s; }
 
+	/* ---------- Entries beside the icon bar ---------- */
+	.n-rail-flyout { position: fixed; z-index: 1100; box-sizing: border-box; padding-left: 10px; }
+	.n-rail-flyout .n-flyout-card {
+		box-sizing: border-box; display: flex; flex-direction: column; gap: 2px;
+		min-width: 210px; max-width: 300px; max-height: calc(100vh - 16px); overflow-y: auto; overscroll-behavior: contain;
+		scrollbar-color: var(--n-side-line) var(--n-side-bg); scrollbar-width: thin;
+		padding: 8px; border-radius: var(--n-radius);
+		background: var(--n-side-bg); border: 1px solid var(--n-side-line);
+		box-shadow: var(--n-shadow-lg); font-family: var(--n-font);
+	}
+	.n-rail-flyout :is(.n-flyout-title, .n-flyout-link) {
+		display: block; flex-shrink: 0; white-space: nowrap; overflow: hidden; padding: 8px 12px; border-radius: var(--n-radius-sm);
+		color: var(--n-side-strong) !important; text-decoration: none; line-height: 1.35;
+	}
+	.n-rail-flyout .n-flyout-title { font-size: 13px; font-weight: 700; border-bottom: 1px solid var(--n-side-line); border-radius: 0; margin-bottom: 4px; }
+	.n-rail-flyout .n-flyout-link { font-size: 13.5px; font-weight: 500; }
+	.n-rail-flyout a:hover { background: var(--n-side-hover); }
+	.n-rail-flyout .n-flyout-link.n-current { background: var(--n-active); color: var(--n-active-text) !important; }
+
 	/* ---------- Tooltip ---------- */
 	.n-rail-tip {
 		position: fixed; z-index: 1100; transform: translateY(-50%); pointer-events: none;
