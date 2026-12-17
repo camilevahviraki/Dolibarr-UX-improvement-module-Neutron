@@ -44,3 +44,5 @@
 - Widgets and charts find the variables of the theme: the home page no longer fails on "Tickets by type".
 - Home page cards: titles without capitals, smaller links and darker colors.
 - Login page: a dark band behind a centered card, with labelled fields and a visible show password button.
+- Left menu closed to icons: hovering a section shows its entries in a panel beside the bar.
+- Left menu labels stay on one line: a label wider than the menu fades out and shows a tooltip on hover.
