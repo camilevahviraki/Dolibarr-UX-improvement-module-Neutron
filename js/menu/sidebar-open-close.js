@@ -183,42 +183,6 @@
 		}, true);
 	}
 
-	function setupBarTooltips(menu) {
-		var tip = null;
-		var owner = null;
-
-		function hide() {
-			if (tip) {
-				tip.remove();
-				tip = owner = null;
-			}
-		}
-
-		function show(ev) {
-			var link = ev.target.closest('.menu_titre .vmenu');
-			var bar = document.body.classList.contains(N.CLOSED) && !document.body.classList.contains(N.PEEK);
-			if (!link || link === owner || !bar || !N.desktop.matches) {
-				return;
-			}
-			hide();
-			owner = link;
-			tip = createTip(N.text(link), menu.getBoundingClientRect().right + 8, link);
-		}
-
-		function leave(ev) {
-			if (owner && !owner.contains(ev.relatedTarget)) {
-				hide();
-			}
-		}
-
-		menu.addEventListener('mouseover', show);
-		menu.addEventListener('mouseout', leave);
-		menu.addEventListener('focusin', show);
-		menu.addEventListener('focusout', leave);
-		menu.addEventListener('scroll', hide);
-		document.addEventListener('click', hide, true);
-	}
-
 	function setupToggleTooltip(toggle) {
 		var tip = null;
 
@@ -256,7 +220,6 @@
 		if (toggle && menu) {
 			setupDrawer(menu);
 			setupToggle(toggle, menu);
-			setupBarTooltips(menu);
 			setupToggleTooltip(toggle);
 		}
 	});
