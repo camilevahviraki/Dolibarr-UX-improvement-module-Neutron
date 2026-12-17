@@ -16,6 +16,9 @@ NeutronShowModules = Afficher tous les modules
 NeutronTabs = Onglets
 NeutronTabsTitle = Onglets de la fiche
 
+# Formulaires
+NeutronActionFailed = L'action n'a pas pu être faite.
+
 # Listes déroulantes
 NeutronNothingSelected = Aucune sélection
 
