@@ -22,6 +22,8 @@
 	var CONTENT = '#id-right';
 	// Handled by their own script: the list search, and the forms that must leave the page
 	var OTHER_SCRIPT = 'form#searchFormList';
+	// Display settings change the stylesheet and the menus: the whole page is loaded again
+	var DISPLAY_SETTINGS = /\/(admin\/ihm|user\/param_ihm)\.php$/;
 
 	function isSentInBackground(form) {
 		if (!form.closest(CONTENT) || form.matches(OTHER_SCRIPT) || form.hasAttribute('data-n-no-ajax')) {
@@ -31,7 +33,7 @@
 			return false;
 		}
 		var address = new URL(form.getAttribute('action') || window.location.href, window.location.href);
-		return address.origin === window.location.origin;
+		return address.origin === window.location.origin && !DISPLAY_SETTINGS.test(address.pathname);
 	}
 
 	N.ready(function () {
