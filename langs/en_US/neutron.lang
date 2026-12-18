@@ -32,4 +32,4 @@ NeutronActionFailed = The action could not be done.
 NeutronNothingSelected = Nothing selected
 
 # Activation
-NeutronThemeFilesNotWritten = Neutron cannot write in %s. Allow the web server to write there, then disable and enable the module: without it, some charts and widgets fail.
+NeutronThemeFilesNotWritten = Neutron cannot write in %s. Allow the web server to write there, then disable and enable the module: without it the theme cannot be used.

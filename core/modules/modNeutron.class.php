@@ -42,7 +42,6 @@ class modNeutron extends DolibarrModules
 		$this->picto = 'fa-columns';
 
 		$this->module_parts = array(
-			'theme' => 1,
 			// In loading order
 			'js' => array(
 				'/neutron/js/menu/shared-menu-helpers.js',
@@ -88,12 +87,20 @@ class modNeutron extends DolibarrModules
 	 */
 	public function init($options = '')
 	{
-		global $langs;
+		global $conf, $langs;
 
 		require_once dirname(__DIR__, 2).'/lib/theme-files.php';
 		if (!neutronCreateThemeFiles()) {
 			$langs->load('neutron@neutron');
 			setEventMessages($langs->trans('NeutronThemeFilesNotWritten', neutronThemeFolder()), null, 'warnings');
+		}
+
+		require_once DOL_DOCUMENT_ROOT.'/core/lib/admin.lib.php';
+		dolibarr_del_const($this->db, 'MAIN_MODULE_NEUTRON_THEME', $conf->entity);
+		$current = getDolGlobalString('MAIN_THEME');
+		if ($current !== 'neutron') {
+			dolibarr_set_const($this->db, 'NEUTRON_PREVIOUS_THEME', $current, 'chaine', 0, '', $conf->entity);
+			dolibarr_set_const($this->db, 'MAIN_THEME', 'neutron', 'chaine', 0, '', $conf->entity);
 		}
 
 		return $this->_init(array(), $options);
@@ -111,7 +118,9 @@ class modNeutron extends DolibarrModules
 
 		if (getDolGlobalString('MAIN_THEME') == 'neutron') {
 			require_once DOL_DOCUMENT_ROOT.'/core/lib/admin.lib.php';
-			dolibarr_set_const($this->db, 'MAIN_THEME', 'eldy', 'chaine', 0, '', $conf->entity);
+			$previous = getDolGlobalString('NEUTRON_PREVIOUS_THEME', 'eldy');
+			dolibarr_set_const($this->db, 'MAIN_THEME', $previous !== 'neutron' ? $previous : 'eldy', 'chaine', 0, '', $conf->entity);
+			dolibarr_del_const($this->db, 'NEUTRON_PREVIOUS_THEME', $conf->entity);
 		}
 
 		require_once dirname(__DIR__, 2).'/lib/theme-files.php';

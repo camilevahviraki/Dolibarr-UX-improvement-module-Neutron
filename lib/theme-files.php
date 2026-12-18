@@ -10,8 +10,8 @@
 /**
  * \file       htdocs/custom/neutron/lib/theme-files.php
  * \ingroup    neutron
- * \brief      Files Neutron needs in htdocs/theme/neutron/.
- *             Dolibarr only reads theme_vars.inc.php there, even for the theme of a module.
+ * \brief      Files of the theme "neutron" in htdocs/theme/neutron/, which load the real ones from the module.
+ *             The theme is listed once, as the themes of htdocs, and Dolibarr reads its variables there.
  */
 
 // Written in each created file: only those files are replaced or removed
@@ -43,7 +43,11 @@ function neutronCreateThemeFiles()
 	if (@file_put_contents($file, $code) === false) {
 		return false;
 	}
-	// Dolibarr lists this folder as a theme too: it gets the same preview
+	// The stylesheet runs before Dolibarr is loaded: it needs the real path
+	$css = "<?php\n// ".NEUTRON_CREATED_FILE.", removed when it is disabled.\ninclude ".var_export(dirname(__DIR__).'/theme/neutron/style.css.php', true).";\n";
+	if (@file_put_contents($folder.'/style.css.php', $css) === false) {
+		return false;
+	}
 	@copy(dirname(__DIR__).'/theme/neutron/thumb.png', $folder.'/thumb.png');
 	return true;
 }
@@ -61,6 +65,7 @@ function neutronRemoveThemeFiles()
 		return;
 	}
 	@unlink($file);
+	@unlink($folder.'/style.css.php');
 	@unlink($folder.'/thumb.png');
 	@rmdir($folder);
 }
