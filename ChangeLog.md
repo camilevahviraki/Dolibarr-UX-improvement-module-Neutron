@@ -53,3 +53,4 @@
 - On/off switches that are links (modules, models): done in the background, then the item, the counters and the top menu are redrawn; the switch turns into a spinner meanwhile; a message tells when the change fails.
 - Lists: searches are sent by the address (no resubmit question on refresh), the filters stay in the address, and searching, sorting, paging and clearing filters reload only the list; back and forward work.
 - Forms (create, edit, confirmations) are sent in the background: the page of the server replaces the content with its messages and errors, a file sent by the server is saved, and a failure shows a message.
+- The theme is active as soon as the module is enabled, listed once with the other themes; disabling the module brings back the previous theme.
