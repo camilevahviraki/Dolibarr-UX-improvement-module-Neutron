@@ -30,7 +30,7 @@ class modNeutron extends DolibarrModules
 		$this->db = $db;
 
 		// TODO Reserve an id on https://wiki.dolibarr.org/index.php/List_of_modules_id
-		$this->numero = 513900;
+		$this->numero = 207682;
 		$this->rights_class = 'neutron';
 		$this->family = 'interface';
 		$this->module_position = '90';
