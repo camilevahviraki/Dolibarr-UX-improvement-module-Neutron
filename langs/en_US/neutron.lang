@@ -8,6 +8,10 @@ NeutronSetupIntro = No option yet. Select the theme "neutron" in Setup - Display
 NeutronMenuClosedTip = Menu hidden: hover to preview, click to keep it open
 NeutronMenuOpenTip = Click to reduce the menu to icons
 
+# Top bar
+NeutronTopPrevious = Show the previous modules
+NeutronTopNext = Show the next modules
+
 # Top bar of tablets and phones
 NeutronModules = Modules
 NeutronShowModules = Show all modules
@@ -15,6 +19,11 @@ NeutronShowModules = Show all modules
 # Tabs of tablets and phones
 NeutronTabs = Tabs
 NeutronTabsTitle = Tabs of this record
+
+# Switches
+NeutronSwitchFailed = The change could not be done.
+NeutronSwitchingOn = Switching on...
+NeutronSwitchingOff = Switching off...
 
 # Forms
 NeutronActionFailed = The action could not be done.

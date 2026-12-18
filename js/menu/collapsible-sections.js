@@ -72,13 +72,13 @@
 			ev.preventDefault();
 			ev.stopPropagation();
 			var folded = !title.classList.contains('n-collapsed');
-			setFolded(title, items, folded);
+			setFolded(title, entriesOf(title), folded);
 			saveGroup(name, folded);
 		});
 
 		// From the icon bar: shows that section only, without saving
 		title.addEventListener('neutron:show', function (ev) {
-			setFolded(title, items, ev.detail !== title);
+			setFolded(title, entriesOf(title), ev.detail !== title);
 		});
 	}
 
@@ -126,13 +126,22 @@
 		return best;
 	}
 
-	function menuEntry(li) {
+	function depthOf(li, section) {
+		var depth = -1;
+		for (var p = li.parentElement; p && p !== section; p = p.parentElement) {
+			depth += p.tagName === 'UL' ? 1 : 0;
+		}
+		return Math.max(depth, 0);
+	}
+
+	function menuEntry(li, section) {
 		var source = li.querySelector(':scope > a');
 		if (!source) {
 			return null;
 		}
 		var item = document.createElement('div');
 		item.className = 'menu_contenu';
+		item.dataset.nDepth = depthOf(li, section);
 		var link = document.importNode(source, true);
 		// A label without a page is a link to the home page in the full menu
 		if (new URL(link.getAttribute('href') || N.root, window.location.href).href === N.root) {
@@ -148,23 +157,65 @@
 		return item;
 	}
 
-	function addMissingEntries(doc) {
+	// Dolibarr only draws the sub entries of the open parent: the full menu completes each section
+	function completeEntries(doc) {
 		var titles = Array.prototype.slice.call(document.querySelectorAll(N.TITLES));
 		var sections = matchingSections(doc, titles.map(N.text));
 		titles.forEach(function (title) {
 			var section = sections[N.text(title)];
-			if (!section || hasEntries(title)) {
+			if (!section) {
 				return;
 			}
-			var last = title;
+			var fresh = [];
 			Array.prototype.forEach.call(section.querySelectorAll('ul li'), function (li) {
-				var item = menuEntry(li);
+				var item = menuEntry(li, section);
 				if (item) {
-					last.after(item);
-					last = item;
+					fresh.push(item);
 				}
 			});
-			addArrow(title, true);
+			var shown = entriesOf(title).filter(function (el) { return el.classList.contains('menu_contenu'); });
+			var had = shown.length > 0;
+			if (had && fresh.length <= shown.length) {
+				return;
+			}
+			shown.forEach(function (el) { el.remove(); });
+			var last = title;
+			fresh.forEach(function (item) {
+				last.after(item);
+				last = item;
+			});
+			if (had) {
+				setFolded(title, entriesOf(title), title.classList.contains('n-collapsed'));
+			} else {
+				addArrow(title, true);
+			}
+		});
+	}
+
+	// Dolibarr indents deeper entries with 3 non-breaking spaces per level.
+	// Only a label without a page (such as "Utilisateurs") nests its entries; under a page they stay flat.
+	function markDepths() {
+		Array.prototype.forEach.call(document.querySelectorAll(N.TITLES), function (title) {
+			var parents = [];
+			entriesOf(title).forEach(function (entry) {
+				if (!entry.classList.contains('menu_contenu')) {
+					return;
+				}
+				if (entry.dataset.nDepth === undefined) {
+					var spaces = (entry.textContent.match(/^[\s\u00a0]*/)[0].match(/\u00a0/g) || []).length;
+					entry.dataset.nDepth = Math.floor(spaces / 3);
+				}
+				var raw = Number(entry.dataset.nDepth);
+				while (parents.length && parents[parents.length - 1].raw >= raw) {
+					parents.pop();
+				}
+				var parent = parents[parents.length - 1];
+				var level = parent ? parent.level + (parent.label ? 1 : 0) : 0;
+				var label = !entry.querySelector('a[href]');
+				parents.push({ raw: raw, level: level, label: label });
+				entry.dataset.nLevel = level;
+				entry.style.setProperty('--n-depth', level);
+			});
 		});
 	}
 
@@ -190,16 +241,15 @@
 
 	N.ready(function () {
 		var titles = Array.prototype.slice.call(document.querySelectorAll(N.TITLES));
-		var incomplete = titles.some(function (title) { return !hasEntries(title); });
 		titles.forEach(function (title) { addArrow(title, false); });
+		markDepths();
 		revealCurrent();
-		if (incomplete) {
-			loadFullMenu(function (doc) {
-				addMissingEntries(doc);
-				N.markCurrent();
-				revealCurrent();
-			});
-		}
+		loadFullMenu(function (doc) {
+			completeEntries(doc);
+			markDepths();
+			N.markCurrent();
+			revealCurrent();
+		});
 
 		document.addEventListener('click', function (ev) {
 			var name = ev.target.closest(N.TITLES + ' a.vmenu[href]');

@@ -8,6 +8,10 @@ NeutronSetupIntro = Aucune option pour le moment. Choisissez le thème "neutron"
 NeutronMenuClosedTip = Menu réduit : survoler pour l'aperçu, cliquer pour le garder ouvert
 NeutronMenuOpenTip = Cliquer pour réduire le menu en icônes
 
+# Barre du haut
+NeutronTopPrevious = Afficher les modules précédents
+NeutronTopNext = Afficher les modules suivants
+
 # Barre du haut des tablettes et téléphones
 NeutronModules = Modules
 NeutronShowModules = Afficher tous les modules
@@ -15,6 +19,11 @@ NeutronShowModules = Afficher tous les modules
 # Onglets des tablettes et téléphones
 NeutronTabs = Onglets
 NeutronTabsTitle = Onglets de la fiche
+
+# Interrupteurs
+NeutronSwitchFailed = Le changement n'a pas pu être fait.
+NeutronSwitchingOn = Activation...
+NeutronSwitchingOff = Désactivation...
 
 # Formulaires
 NeutronActionFailed = L'action n'a pas pu être faite.

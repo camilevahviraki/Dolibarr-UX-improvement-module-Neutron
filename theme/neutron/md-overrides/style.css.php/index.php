@@ -12,6 +12,8 @@ if (!defined('DOL_DOCUMENT_ROOT')) {
 include __DIR__.'/tokens.css.php';
 include __DIR__.'/fonts.css.php';
 include __DIR__.'/topbar.css.php';
+include __DIR__.'/topbar-scroll.css.php';
+include __DIR__.'/topbar-tab.css.php';
 include __DIR__.'/sidebar.css.php';
 include __DIR__.'/sidebar-desktop.css.php';
 include __DIR__.'/topbar-small-screens.css.php';
@@ -22,6 +24,7 @@ include __DIR__.'/tabs.css.php';
 include __DIR__.'/tabs-sheet.css.php';
 include __DIR__.'/tables.css.php';
 include __DIR__.'/forms.css.php';
+include __DIR__.'/switches.css.php';
 include __DIR__.'/reload-content.css.php';
 include __DIR__.'/record.css.php';
 include __DIR__.'/cards.css.php';

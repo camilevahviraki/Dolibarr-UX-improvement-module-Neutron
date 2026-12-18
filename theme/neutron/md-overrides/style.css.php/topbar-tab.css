@@ -1,0 +1,17 @@
+/**
+ * \file       htdocs/custom/neutron/theme/neutron/md-overrides/style.css.php/topbar-tab.css
+ * \brief      Top bar on computers: the current module looks like the selected tab of a browser, the same gray as a hovered module.
+ *             Overrides htdocs/theme/md/style.css.php.
+ */
+
+@media screen and (min-width: 1025px) {
+	html body #id-top ul.tmenu > li:is(.tmenu, .tmenusel):not(.menuhider) {
+		box-sizing: border-box; border-top: 8px solid transparent; background-clip: padding-box;
+		border-radius: 10px 10px 0 0; transition: none;
+	}
+	html body #id-top ul.tmenu > li.tmenusel:not(.menuhider) { margin: 0 6px; background-color: var(--n-bar-hover); box-shadow: none; }
+	html body #id-top ul.tmenu > li.tmenu:not(.menuhider):hover { background-color: var(--n-bar-hover); opacity: 1; }
+	html body #id-top ul.tmenu > li.tmenusel:not(.menuhider)::after { content: none; }
+	html body #id-top ul.tmenu > li.tmenusel:not(.menuhider) :is(div.tmenucenter, a, a span, div.topmenuimage > span) { color: var(--n-top-active-text) !important; }
+	html body #id-top ul.tmenu > li.tmenusel:not(.menuhider) a.tmenulabel .mainmenuaspan { font-weight: 600; }
+}

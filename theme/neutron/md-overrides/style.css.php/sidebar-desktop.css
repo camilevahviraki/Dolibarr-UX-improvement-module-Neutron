@@ -74,12 +74,49 @@
 	html body.sidebar-collapse.n-menu-peek .side-nav div.vmenu > :nth-child(3) :is(.menu_titre, .menu_contenu) { animation-delay: .16s; }
 	html body.sidebar-collapse.n-menu-peek .side-nav div.vmenu > :nth-child(n+4) :is(.menu_titre, .menu_contenu) { animation-delay: .2s; }
 
+	/* ---------- Entries beside the icon bar ---------- */
+	.n-rail-flyout { position: fixed; z-index: 1100; box-sizing: border-box; padding-left: 10px; }
+	.n-rail-flyout .n-flyout-card {
+		box-sizing: border-box; display: flex; flex-direction: column; gap: 2px;
+		min-width: 210px; max-width: 300px; max-height: calc(100vh - 16px); overflow-y: auto; overscroll-behavior: contain;
+		scrollbar-color: var(--n-side-line) var(--n-side-bg); scrollbar-width: thin;
+		padding: 8px; border-radius: var(--n-radius);
+		background: var(--n-side-bg); border: 1px solid var(--n-side-line);
+		box-shadow: var(--n-shadow-lg); font-family: var(--n-font);
+	}
+	.n-rail-flyout :is(.n-flyout-title, .n-flyout-link, .n-flyout-group) {
+		display: block; flex-shrink: 0; white-space: nowrap; overflow: hidden; padding: 8px 12px; border-radius: var(--n-radius-sm);
+		color: var(--n-side-strong) !important; text-decoration: none; line-height: 1.35;
+	}
+	.n-rail-flyout .n-flyout-title {
+		margin-bottom: 6px; padding: 10px 12px;
+		background: var(--n-side-line); color: var(--n-side-strong) !important;
+		font-size: 14px; font-weight: 800; letter-spacing: .01em;
+	}
+	.n-rail-flyout a.n-flyout-title:hover { background: var(--n-active); color: var(--n-active-text) !important; }
+	.n-rail-flyout :is(.n-flyout-link, .n-flyout-group) {
+		padding-left: calc(12px + var(--n-depth, 0) * 14px); border-left: 1px solid color-mix(in srgb, var(--n-side-muted) 45%, transparent); border-radius: 0 var(--n-radius-sm) var(--n-radius-sm) 0;
+	}
+	.n-rail-flyout .n-flyout-link { font-size: 13.5px; font-weight: 500; color: var(--n-side-text) !important; }
+	.n-rail-flyout .n-flyout-group { font-size: 13px; font-weight: 700; color: var(--n-side-muted) !important; }
+	.n-rail-flyout a.n-flyout-link:hover { background-color: var(--n-side-hover); color: var(--n-side-strong) !important; }
+	.n-rail-flyout .n-flyout-link.n-current { position: relative; background-color: var(--n-active); color: var(--n-active-text) !important; }
+	.n-rail-flyout .n-flyout-link.n-current::before {
+		content: ""; position: absolute; top: 0; bottom: 0; left: -2.5px; width: 4px;
+		border-radius: 4px; background: var(--n-active);
+	}
+
 	/* ---------- Tooltip ---------- */
 	.n-rail-tip {
 		position: fixed; z-index: 1100; transform: translateY(-50%); pointer-events: none;
 		padding: 6px 10px; border-radius: 6px; white-space: nowrap;
 		background: var(--n-side-card); color: var(--n-side-strong); box-shadow: var(--n-shadow-lg);
 		font-size: 12.5px; font-weight: 500;
+	}
+	.n-rail-tip.n-rail-tip-below { transform: none; }
+	.n-rail-tip.n-rail-tip-below::before {
+		top: auto; right: auto; bottom: 100%; left: 14px; margin: 0;
+		border: 6px solid transparent; border-top: 0; border-bottom-color: var(--n-side-card);
 	}
 	.n-rail-tip::before {
 		content: ""; position: absolute; top: 50%; right: 100%; margin-top: -6px;
