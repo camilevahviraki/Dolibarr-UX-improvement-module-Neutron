@@ -3,4 +3,67 @@
  * \brief      Dark mode, following the Dolibarr setting.
  */
 
+:root {
+	color-scheme: dark;
+	--n-bar: #14191b;
+	--n-side-bg: #1c2326;
+	--n-side-card: #141a1c;
+	--n-side-hover: #263135;
+	--n-side-line: #313e42;
+	--n-body: #181e20;
+	--n-surface: #232b2e;
+	--n-surface-2: #293236;
+	--n-surface-3: #303b40;
+	--n-ink: #e8eef0;
+	--n-ink-2: #c4cfd3;
+	--n-muted: #96a4a9;
+	--n-border: #364246;
+	--n-border-strong: #4a5a60;
+	--n-title-text: #f2f6f7;
+	--n-link: #4fb0ec;
+	--n-row-hover: #293236;
+	--n-row-checked: #1c3a4c;
+	--n-danger: #f87171;
+	--n-ok-bg: #12301d;
+	--n-warn-bg: #3a2f10;
+	--n-err-bg: #3a1818;
+	--n-accent-strong: color-mix(in srgb, var(--n-accent) 62%, white);
+	--n-accent-soft: color-mix(in srgb, var(--n-accent) 20%, var(--n-surface));
+	--n-shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+	--n-shadow-lg: 0 10px 30px rgba(0,0,0,.5);
+}
 
+:root {
+	--inputbackgroundcolor: var(--n-surface);
+	--inputbackgroundcolordisabled: var(--n-surface-3);
+	--inputcolordisabled: var(--n-muted);
+	--colorbackgrey: var(--n-body);
+	--tooltipbgcolor: var(--n-surface-3);
+}
+
+html body .select2-container--default :is(.select2-selection--single, .select2-selection--multiple) { background-color: var(--n-surface); color: var(--n-ink); }
+html body .select2-container--default .select2-selection--multiple .select2-selection__choice { background-color: var(--n-surface-3); border-color: var(--n-border-strong); color: var(--n-ink); }
+html body .select2-dropdown { background-color: var(--n-surface); color: var(--n-ink); }
+html body .select2-container--default .select2-results__option[aria-selected=true] { background-color: var(--n-surface-3); }
+html body .select2-container--default .select2-search--dropdown .select2-search__field { background-color: var(--n-surface-2); color: var(--n-ink); }
+html body tr:is(.oddeven, .even, .odd, .pair, .impair) > :is(td, th) { border-bottom-color: var(--n-border) !important; }
+
+html body :is(span.amount, .amount, tr.liste_total td, tr.liste_total_footer td, td.liste_total) { color: var(--n-ink) !important; }
+html body :is(.opacitymedium, .opacitylow, .opacityhigh) { color: var(--n-muted); }
+
+html body :is(.cal_current_month, .cal_current_month_peruserleft) { background: var(--n-surface); }
+html body :is(.cal_other_month, .cal_past_month, .cal_impair) { background: var(--n-surface-2); }
+html body :is(.cal_today, .cal_today_peruser, .cal_today_peruser_peruserleft) { background: color-mix(in srgb, var(--n-accent) 22%, var(--n-surface)); }
+html body :is(.cal_current_month, .cal_other_month, .cal_today, .cal_past_month, .cal_current_month_right, .cal_other_month_right, .cal_today_peruser) {
+	border-color: var(--n-border);
+}
+
+html body :is(.badgeneutral, .badge-secondary) { background-color: var(--n-surface-3) !important; border-color: var(--n-border-strong) !important; color: var(--n-ink) !important; }
+html body div.tabs a.tab .badge { background-color: var(--n-border-strong); color: var(--n-ink); }
+
+html body .select2-container--default.select2-container--disabled :is(.select2-selection--single, .select2-selection--multiple) { background-color: var(--n-surface-3); }
+html body .cke_chrome { border-color: var(--n-border-strong); background: var(--n-surface-2); }
+html body :is(.cke_top, .cke_bottom, .cke_toolbox) { background: var(--n-surface-2); border-color: var(--n-border); box-shadow: none; }
+html body :is(.cke_button_icon, .cke_combo_arrow, .cke_toolbar_separator) { filter: invert(.85); }
+html body :is(.cke_combo_text, .cke_path_item, .cke_button_label, .cke_path_empty) { color: var(--n-ink-2) !important; text-shadow: none; }
+html body :is(a.cke_button, a.cke_combo_button):hover { background: var(--n-surface-3); border-color: var(--n-border-strong); }

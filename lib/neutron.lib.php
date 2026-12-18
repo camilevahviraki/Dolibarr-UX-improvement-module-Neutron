@@ -69,6 +69,23 @@ function neutronDefaultColors()
 }
 
 /**
+ * Prints the dark rules of a stylesheet: always with the setting "always", with the system theme otherwise
+ *
+ * @param string $file Stylesheet with the dark rules
+ * @return void
+ */
+function neutronPrintDark($file)
+{
+	$mode = getDolGlobalInt('THEME_DARKMODEENABLED');
+	if (!$mode) {
+		return;
+	}
+	print $mode == 2 ? "@media not print {\n" : "@media (prefers-color-scheme: dark) {\n";
+	readfile($file);
+	print "\n}\n";
+}
+
+/**
  * Colors in use: the defaults, replaced by the constants that hold a valid hexadecimal color
  *
  * @return array<string,string>
