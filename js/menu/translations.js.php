@@ -54,6 +54,8 @@ $langs->load('neutron@neutron');
 $keys = array(
 	'menuClosedTip' => 'NeutronMenuClosedTip',
 	'menuOpenTip' => 'NeutronMenuOpenTip',
+	'topPrevious' => 'NeutronTopPrevious',
+	'topNext' => 'NeutronTopNext',
 	'modules' => 'NeutronModules',
 	'showModules' => 'NeutronShowModules',
 	'tabs' => 'NeutronTabs',
