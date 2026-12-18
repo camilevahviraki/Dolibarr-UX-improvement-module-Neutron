@@ -24,6 +24,7 @@ include __DIR__.'/tabs.css.php';
 include __DIR__.'/tabs-sheet.css.php';
 include __DIR__.'/tables.css.php';
 include __DIR__.'/forms.css.php';
+include __DIR__.'/switches.css.php';
 include __DIR__.'/record.css.php';
 include __DIR__.'/cards.css.php';
 include __DIR__.'/popups.css.php';

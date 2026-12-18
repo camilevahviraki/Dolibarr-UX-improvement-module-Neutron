@@ -58,6 +58,7 @@ class modNeutron extends DolibarrModules
 				'/neutron/js/tooltips/tooltip-pointer.js',
 				'/neutron/js/forms/blank-choice.js',
 				'/neutron/js/forms/required-fields.js',
+				'/neutron/js/switches/background-switch.js',
 			),
 		);
 

@@ -1,0 +1,2 @@
+/* Switch being changed in the background (js/switches/background-switch.js) */
+html body .n-switch-spinner { display: inline-block; text-align: center; color: var(--n-accent) !important; }

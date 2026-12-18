@@ -60,6 +60,9 @@ $keys = array(
 	'showModules' => 'NeutronShowModules',
 	'tabs' => 'NeutronTabs',
 	'tabsTitle' => 'NeutronTabsTitle',
+	'switchFailed' => 'NeutronSwitchFailed',
+	'switchingOn' => 'NeutronSwitchingOn',
+	'switchingOff' => 'NeutronSwitchingOff',
 );
 $texts = array();
 foreach ($keys as $name => $key) {
