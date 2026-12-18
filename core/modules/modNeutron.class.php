@@ -37,7 +37,7 @@ class modNeutron extends DolibarrModules
 		$this->name = preg_replace('/^mod/i', '', get_class($this));
 		$this->description = 'ModuleNeutronDesc';
 		$this->descriptionlong = 'ModuleNeutronDesc';
-		$this->version = '0.1.0';
+		$this->version = trim((string) file_get_contents(dirname(__DIR__, 2).'/VERSION'));
 		$this->const_name = 'MAIN_MODULE_'.strtoupper($this->name);
 		$this->picto = 'fa-columns';
 
