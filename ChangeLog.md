@@ -56,3 +56,4 @@
 - The theme is active as soon as the module is enabled, listed once with the other themes; disabling the module brings back the previous theme.
 - Dark mode: the colors of the theme have a dark version, used with the Dolibarr setting for dark mode; select lists, calendar, editor toolbar, tabs and tags follow it.
 - The display settings (theme, dark mode, colors) are saved with a full page load, so the change shows at once.
+- Closed left menu: the title of the hover panel ends with a chevron when the section has entries.
