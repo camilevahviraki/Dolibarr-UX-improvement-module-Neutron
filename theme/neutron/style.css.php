@@ -31,6 +31,4 @@ include dirname(__DIR__, 2).'/css/settings.css.php';
 
 include dirname(__DIR__, 2).'/css/theme-images.css.php';
 
-// TODO Restore a long max-age before publishing
-header('Cache-Control: no-cache, must-revalidate');
 ob_end_flush();
