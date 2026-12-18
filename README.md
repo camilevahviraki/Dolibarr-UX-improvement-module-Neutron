@@ -23,6 +23,14 @@ Neutron is free and open source software, under the [GNU GPL v3 or later](#licen
 
 ![Third party card on a computer, with the modules in the top bar and the left menu open](docs/screenshots/computer-record-card.jpg)
 
+### Computer, dark mode
+
+![Third party card on a computer in dark mode](docs/screenshots/computer-dark.jpg)
+
+### Left menu closed to icons
+
+![Hovering a section icon shows its entries in a panel beside the menu](docs/screenshots/computer-menu-panel.jpg)
+
 ### Tablet
 
 <img src="docs/screenshots/tablet-modules.png" alt="Third party card on a tablet, with the modules open" width="500">
