@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0
+## 0.1.0 - 2026-12-18
 
 - Folder structure, module descriptor and theme "neutron" based on md, with the Poppins font.
 - Default colors of the theme (lib/neutron.lib.php), replaceable by the constants NEUTRON_COLOR_*.
@@ -57,3 +57,4 @@
 - Dark mode: the colors of the theme have a dark version, used with the Dolibarr setting for dark mode; select lists, calendar, editor toolbar, tabs and tags follow it.
 - The display settings (theme, dark mode, colors) are saved with a full page load, so the change shows at once.
 - Closed left menu: the title of the hover panel ends with a chevron when the section has entries.
+- The stylesheet is kept in the browser cache like the one of md.
