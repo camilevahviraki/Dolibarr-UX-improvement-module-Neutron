@@ -4,4 +4,5 @@
  * \brief      Loads dark.css.
  */
 
-readfile(__DIR__.'/dark.css');
+require_once dirname(__DIR__, 4).'/lib/neutron.lib.php';
+neutronPrintDark(__DIR__.'/dark.css');
