@@ -25,6 +25,9 @@ NeutronSwitchFailed = The change could not be done.
 NeutronSwitchingOn = Switching on...
 NeutronSwitchingOff = Switching off...
 
+# Forms
+NeutronActionFailed = The action could not be done.
+
 # Select lists
 NeutronNothingSelected = Nothing selected
 

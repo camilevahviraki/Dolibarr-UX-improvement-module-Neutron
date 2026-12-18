@@ -25,6 +25,9 @@ NeutronSwitchFailed = Le changement n'a pas pu être fait.
 NeutronSwitchingOn = Activation...
 NeutronSwitchingOff = Désactivation...
 
+# Formulaires
+NeutronActionFailed = L'action n'a pas pu être faite.
+
 # Listes déroulantes
 NeutronNothingSelected = Aucune sélection
 

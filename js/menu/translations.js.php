@@ -63,6 +63,7 @@ $keys = array(
 	'switchFailed' => 'NeutronSwitchFailed',
 	'switchingOn' => 'NeutronSwitchingOn',
 	'switchingOff' => 'NeutronSwitchingOff',
+	'actionFailed' => 'NeutronActionFailed',
 );
 $texts = array();
 foreach ($keys as $name => $key) {

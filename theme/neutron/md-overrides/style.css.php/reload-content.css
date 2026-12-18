@@ -1,0 +1,3 @@
+/* Content being loaded in the background (js/ajax/reload-content.js); the delay keeps fast loads from flickering */
+html body #id-right.n-loading { opacity: .5; cursor: progress; transition: opacity .15s .25s; }
+html body #id-right.n-loading * { pointer-events: none; }

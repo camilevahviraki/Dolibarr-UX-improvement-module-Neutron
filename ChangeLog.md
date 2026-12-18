@@ -51,3 +51,5 @@
 - Left menu: entries under a heading (such as Utilisateurs and Groupes) are indented as a tree, in the open menu and in the panel of the icon bar.
 - Required fields: found by their label class or their required attribute, marked with a red asterisk, and a legend above the form.
 - On/off switches that are links (modules, models): done in the background, then the item, the counters and the top menu are redrawn; the switch turns into a spinner meanwhile; a message tells when the change fails.
+- Lists: searches are sent by the address (no resubmit question on refresh), the filters stay in the address, and searching, sorting, paging and clearing filters reload only the list; back and forward work.
+- Forms (create, edit, confirmations) are sent in the background: the page of the server replaces the content with its messages and errors, a file sent by the server is saved, and a failure shows a message.
