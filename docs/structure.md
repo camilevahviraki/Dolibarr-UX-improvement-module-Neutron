@@ -23,6 +23,8 @@ htdocs/custom/neutron/
 │       │   ├── topbar.css                     top bar, login block, menu toggle
 │       │   ├── sidebar.css                    left menu, search box
 │       │   ├── sidebar-desktop.css            full height, icon bar, hover preview
+│       │   ├── topbar-scroll.css              top bar modules on one line, sideways scrolling
+│       │   ├── topbar-tab.css                 current module shown as a selected tab
 │       │   ├── topbar-small-screens.css       top bar of tablets and phones
 │       │   ├── modules-sheet.css              their top bar entries, in a sheet from the bottom
 │       │   ├── sidebar-small-screens.css      left menu drawer of tablets and phones
@@ -64,6 +66,7 @@ htdocs/custom/neutron/
 │   ├── sidebar-open-close.js         open, icon bar, hover preview, saved state, drawer
 │   ├── long-labels.js                one line labels, fade and tooltip when wider than the menu
 │   ├── rail-flyout.js                entries of a section shown beside the icon bar
+│   ├── topbar-scroll.js              top bar arrows (hover or click to scroll) and faded ends when the modules do not fit
 │   └── modules-sheet.js              tablets and phones: modules in a sheet from the bottom
 ├── js/tabs/
 │   └── tabs-sheet.js                 tablets and phones: tabs in a sheet from the bottom
