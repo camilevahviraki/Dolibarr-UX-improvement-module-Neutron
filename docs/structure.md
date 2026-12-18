@@ -73,7 +73,8 @@ htdocs/custom/neutron/
 ├── js/tooltips/
 │   └── tooltip-pointer.js            tooltips placed under or over their element, with a pointer
 ├── js/forms/
-│   └── blank-choice.js               marks the blank choice of lists, which gets a text
+│   ├── blank-choice.js               marks the blank choice of lists, which gets a text
+│   └── required-fields.js            finds required fields, for the asterisk and the legend
 ├── fonts/                            Poppins and its license
 ├── img/                              images of the module
 ├── admin/

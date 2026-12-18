@@ -49,3 +49,4 @@
 - Top bar on computers: icon and label of each module on one line, with arrows and faded ends when they do not all fit; hovering an arrow scrolls the bar.
 - Top bar on computers: the current module and the hovered one are a gray tab with rounded top corners, like the selected tab of a browser.
 - Left menu: entries under a heading (such as Utilisateurs and Groupes) are indented as a tree, in the open menu and in the panel of the icon bar.
+- Required fields: found by their label class or their required attribute, marked with a red asterisk, and a legend above the form.
