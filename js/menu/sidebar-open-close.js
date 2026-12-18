@@ -56,14 +56,19 @@
 		});
 	}
 
-	function createTip(content, left, anchor) {
+	function createTip(content, left, anchor, below) {
 		var box = anchor.getBoundingClientRect();
 		var tip = document.createElement('div');
 		tip.className = 'n-rail-tip';
 		tip.setAttribute('role', 'tooltip');
 		tip.textContent = content;
 		tip.style.left = left + 'px';
-		tip.style.top = (box.top + box.height / 2) + 'px';
+		if (below) {
+			tip.classList.add('n-rail-tip-below');
+			tip.style.top = (box.bottom + 8) + 'px';
+		} else {
+			tip.style.top = (box.top + box.height / 2) + 'px';
+		}
 		document.body.appendChild(tip);
 		return tip;
 	}
@@ -200,7 +205,7 @@
 				var text = closed ?
 					N.t('menuClosedTip', 'Menu hidden: hover to preview, click to keep it open') :
 					N.t('menuOpenTip', 'Click to reduce the menu to icons');
-				tip = createTip(text, toggle.getBoundingClientRect().right + 8, toggle);
+				tip = createTip(text, toggle.getBoundingClientRect().left, toggle, true);
 			}
 		}
 
