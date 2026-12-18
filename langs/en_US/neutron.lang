@@ -8,6 +8,10 @@ NeutronSetupIntro = No option yet. Select the theme "neutron" in Setup - Display
 NeutronMenuClosedTip = Menu hidden: hover to preview, click to keep it open
 NeutronMenuOpenTip = Click to reduce the menu to icons
 
+# Top bar
+NeutronTopPrevious = Show the previous modules
+NeutronTopNext = Show the next modules
+
 # Top bar of tablets and phones
 NeutronModules = Modules
 NeutronShowModules = Show all modules
