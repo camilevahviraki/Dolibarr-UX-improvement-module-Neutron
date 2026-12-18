@@ -44,13 +44,24 @@
 
 		var head = document.createElement(link.getAttribute('href') ? 'a' : 'div');
 		head.className = 'n-flyout-title';
-		head.textContent = N.text(link);
+		var name = document.createElement('span');
+		name.className = 'n-flyout-name';
+		name.textContent = N.text(link);
+		head.appendChild(name);
 		if (link.getAttribute('href')) {
 			head.href = link.getAttribute('href');
 		}
 		card.appendChild(head);
 
-		entriesOf(title).forEach(function (entry) {
+		var entries = entriesOf(title);
+		if (entries.length) {
+			var chevron = document.createElement('span');
+			chevron.className = 'fas fa-chevron-down n-flyout-chev';
+			chevron.setAttribute('aria-hidden', 'true');
+			head.appendChild(chevron);
+		}
+
+		entries.forEach(function (entry) {
 			var item = document.createElement(entry.href ? 'a' : 'span');
 			item.className = (entry.href ? 'n-flyout-link' : 'n-flyout-group') + (entry.current ? ' n-current' : '');
 			item.style.setProperty('--n-depth', entry.depth);
