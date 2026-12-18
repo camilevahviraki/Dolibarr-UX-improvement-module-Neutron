@@ -18,7 +18,13 @@
 		for (var n = title.nextElementSibling; n && !n.classList.contains('menu_titre'); n = n.nextElementSibling) {
 			if (n.classList.contains('menu_contenu')) {
 				var source = n.querySelector('a[href]');
-				links.push({ text: N.text(n), href: source && source.getAttribute('href'), current: n.classList.contains('n-current') });
+				var spaces = (n.textContent.match(/^[\s\u00a0]*/)[0].match(/\u00a0/g) || []).length;
+				links.push({
+					text: N.text(n),
+					href: source && source.getAttribute('href'),
+					current: n.classList.contains('n-current'),
+					depth: n.dataset.nLevel !== undefined ? Number(n.dataset.nLevel) : Math.floor(spaces / 3)
+				});
 			}
 		}
 		return links;
@@ -46,7 +52,8 @@
 
 		entriesOf(title).forEach(function (entry) {
 			var item = document.createElement(entry.href ? 'a' : 'span');
-			item.className = 'n-flyout-link' + (entry.current ? ' n-current' : '');
+			item.className = (entry.href ? 'n-flyout-link' : 'n-flyout-group') + (entry.current ? ' n-current' : '');
+			item.style.setProperty('--n-depth', entry.depth);
 			item.textContent = entry.text;
 			if (entry.href) {
 				item.href = entry.href;
