@@ -10,7 +10,7 @@
 		return;
 	}
 
-	var LABELS = '.side-nav div.vmenu :is(.menu_titre, .menu_contenu) :is(a, span):is(.vmenu, .vsmenu), .n-rail-flyout :is(.n-flyout-title, .n-flyout-link)';
+	var LABELS = '.side-nav div.vmenu :is(.menu_titre, .menu_contenu) :is(a, span):is(.vmenu, .vsmenu), .n-rail-flyout :is(.n-flyout-title, .n-flyout-link, .n-flyout-group)';
 	var CLIPPED = 'n-clipped';
 
 	N.markClipped = function (root) {
