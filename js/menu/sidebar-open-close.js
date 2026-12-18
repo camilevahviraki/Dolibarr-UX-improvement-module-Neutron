@@ -56,14 +56,19 @@
 		});
 	}
 
-	function createTip(content, left, anchor) {
+	function createTip(content, left, anchor, below) {
 		var box = anchor.getBoundingClientRect();
 		var tip = document.createElement('div');
 		tip.className = 'n-rail-tip';
 		tip.setAttribute('role', 'tooltip');
 		tip.textContent = content;
 		tip.style.left = left + 'px';
-		tip.style.top = (box.top + box.height / 2) + 'px';
+		if (below) {
+			tip.classList.add('n-rail-tip-below');
+			tip.style.top = (box.bottom + 8) + 'px';
+		} else {
+			tip.style.top = (box.top + box.height / 2) + 'px';
+		}
 		document.body.appendChild(tip);
 		return tip;
 	}
@@ -183,42 +188,6 @@
 		}, true);
 	}
 
-	function setupBarTooltips(menu) {
-		var tip = null;
-		var owner = null;
-
-		function hide() {
-			if (tip) {
-				tip.remove();
-				tip = owner = null;
-			}
-		}
-
-		function show(ev) {
-			var link = ev.target.closest('.menu_titre .vmenu');
-			var bar = document.body.classList.contains(N.CLOSED) && !document.body.classList.contains(N.PEEK);
-			if (!link || link === owner || !bar || !N.desktop.matches) {
-				return;
-			}
-			hide();
-			owner = link;
-			tip = createTip(N.text(link), menu.getBoundingClientRect().right + 8, link);
-		}
-
-		function leave(ev) {
-			if (owner && !owner.contains(ev.relatedTarget)) {
-				hide();
-			}
-		}
-
-		menu.addEventListener('mouseover', show);
-		menu.addEventListener('mouseout', leave);
-		menu.addEventListener('focusin', show);
-		menu.addEventListener('focusout', leave);
-		menu.addEventListener('scroll', hide);
-		document.addEventListener('click', hide, true);
-	}
-
 	function setupToggleTooltip(toggle) {
 		var tip = null;
 
@@ -236,7 +205,7 @@
 				var text = closed ?
 					N.t('menuClosedTip', 'Menu hidden: hover to preview, click to keep it open') :
 					N.t('menuOpenTip', 'Click to reduce the menu to icons');
-				tip = createTip(text, toggle.getBoundingClientRect().right + 8, toggle);
+				tip = createTip(text, toggle.getBoundingClientRect().left, toggle, true);
 			}
 		}
 
@@ -256,7 +225,6 @@
 		if (toggle && menu) {
 			setupDrawer(menu);
 			setupToggle(toggle, menu);
-			setupBarTooltips(menu);
 			setupToggleTooltip(toggle);
 		}
 	});

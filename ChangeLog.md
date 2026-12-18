@@ -44,4 +44,9 @@
 - Widgets and charts find the variables of the theme: the home page no longer fails on "Tickets by type".
 - Home page cards: titles without capitals, smaller links and darker colors.
 - Login page: a dark band behind a centered card, with labelled fields and a visible show password button.
+- Left menu closed to icons: hovering a section shows its entries as a tree in a panel beside the bar, under a bold gray title.
+- Left menu labels stay on one line: a label wider than the menu fades out and shows a tooltip on hover.
+- Top bar on computers: icon and label of each module on one line, with arrows and faded ends when they do not all fit; hovering an arrow scrolls the bar.
+- Top bar on computers: the current module and the hovered one are a gray tab with rounded top corners, like the selected tab of a browser.
+- Left menu: entries under a heading (such as Utilisateurs and Groupes) are indented as a tree, in the open menu and in the panel of the icon bar.
 - Required fields: found by their label class or their required attribute, marked with a red asterisk, and a legend above the form.

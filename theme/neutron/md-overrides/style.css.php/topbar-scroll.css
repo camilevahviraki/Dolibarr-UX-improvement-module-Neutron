@@ -1,0 +1,51 @@
+/**
+ * \file       htdocs/custom/neutron/theme/neutron/md-overrides/style.css.php/topbar-scroll.css
+ * \brief      Top bar on computers: icon and label of each module on one line, scrolling sideways when too many.
+ *             Overrides htdocs/theme/md/style.css.php.
+ */
+
+@media screen and (min-width: 1025px) {
+	html body #id-top { --n-top-reserve: 330px; }
+
+	html body #id-top ul.tmenu {
+		display: flex; flex-wrap: nowrap; align-items: stretch;
+		height: var(--n-top-h); margin-right: var(--n-top-reserve); padding-left: 0;
+		overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain;
+	}
+	html body #id-top ul.tmenu::-webkit-scrollbar { display: none; }
+	html body #id-top ul.tmenu > li:is(.tmenu, .tmenusel):not(.menuhider) {
+		flex: none; float: none; display: flex; align-items: stretch;
+		width: max-content; min-width: 0; height: var(--n-top-h); padding: 0;
+	}
+	html body #id-top ul.tmenu > li:is(.tmenu, .tmenusel):not(.menuhider) div.tmenucenter {
+		display: flex; flex: none; flex-direction: row; align-items: center; gap: 7px;
+		width: max-content; max-width: none; height: auto; padding: 0 14px; overflow: visible; text-overflow: clip;
+	}
+	html body #id-top ul.tmenu > li:is(.tmenu, .tmenusel):not(.menuhider) :is(a.tmenuimage, div.topmenuimage) {
+		display: flex; flex: none; align-items: center; width: max-content; min-width: 0; height: auto; margin: 0; padding: 0;
+	}
+	html body #id-top ul.tmenu > li:is(.tmenu, .tmenusel):not(.menuhider) div.topmenuimage > span { flex: none; width: auto; height: auto; margin: 0; font-size: 12px; line-height: 1; }
+	html body #id-top ul.tmenu > li:is(.tmenu, .tmenusel):not(.menuhider) a.tmenulabel { display: block; flex: none; width: auto; max-width: none; overflow: visible; text-overflow: clip; white-space: nowrap; }
+	html body #id-top ul.tmenu .mainmenuaspan { display: block; width: auto; max-width: none; padding: 0; overflow: visible; text-overflow: clip; white-space: nowrap; font-size: 13px; opacity: 1; }
+
+	html body #id-top button.n-topscroll {
+		position: absolute; top: 0; z-index: 3; display: none; align-items: center;
+		width: 76px; height: var(--n-top-h); padding: 0 12px; border: 0; cursor: pointer;
+		color: var(--n-bar-text);
+	}
+	html body #id-top button.n-topscroll.n-show { display: flex; }
+	html body #id-top button.n-topscroll-prev {
+		left: 0; justify-content: flex-start;
+		background: linear-gradient(to right, var(--n-bar) 45%, transparent);
+	}
+	html body #id-top button.n-topscroll-next {
+		right: var(--n-top-reserve); justify-content: flex-end;
+		background: linear-gradient(to left, var(--n-bar) 45%, transparent);
+	}
+	html body #id-top button.n-topscroll .fas { font-size: 14px; }
+	html body #id-top button.n-topscroll:hover { color: var(--n-active); }
+	html body #id-top button.n-topscroll:focus-visible { outline: 2px solid var(--n-active); outline-offset: -4px; }
+}
+@media screen and (min-width: 1025px) and (max-width: 1500px) {
+	html body #id-top { --n-top-reserve: 210px; }
+}
