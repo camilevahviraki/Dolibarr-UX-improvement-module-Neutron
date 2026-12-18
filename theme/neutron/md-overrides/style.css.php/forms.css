@@ -141,6 +141,10 @@ html body table.border > tbody > tr > td:first-child:not([colspan]) {
 	font-weight: 600 !important;
 }
 html body table.border > tbody > tr > td:first-child:not([colspan]) .fieldrequired { color: var(--n-ink) !important; font-weight: 600 !important; }
+
+/* ---------- Required fields ---------- */
+html body .fieldrequired::after { content: " *"; color: var(--n-danger); font-weight: 600; }
+html body .n-required-legend { margin: 0 0 8px; color: var(--n-ink-2); font-size: 12px; }
 html body table.border > tbody > tr > td:nth-child(2) { color: var(--n-ink); font-size: 14px; }
 html body table.border td { padding-top: 6px; padding-bottom: 6px; }
 
