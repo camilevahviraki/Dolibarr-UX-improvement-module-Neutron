@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Leaving a page with a changed form that is not saved asks for confirmation.
+
 ## 0.1.0 - 2026-12-18
 
 - Folder structure, module descriptor and theme "neutron" based on md, with the Poppins font.

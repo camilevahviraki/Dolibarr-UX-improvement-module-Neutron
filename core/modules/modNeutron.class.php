@@ -60,6 +60,7 @@ class modNeutron extends DolibarrModules
 				'/neutron/js/ajax/reload-content.js',
 				'/neutron/js/lists/list-search.js',
 				'/neutron/js/forms/form-submit.js',
+				'/neutron/js/forms/unsaved-warning.js',
 				'/neutron/js/switches/background-switch.js',
 			),
 		);
