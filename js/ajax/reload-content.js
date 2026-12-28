@@ -51,7 +51,10 @@
 			Array.prototype.forEach.call(inertScript.attributes, function (attribute) {
 				script.setAttribute(attribute.name, attribute.value);
 			});
-			script.textContent = inertScript.textContent;
+			var code = inertScript.textContent;
+			// The same script declaring const or let twice on a page is a syntax error: a block keeps them apart
+			var isJavaScript = /^(|text\/javascript)$/.test(inertScript.type);
+			script.textContent = isJavaScript && /^\s*(const|let|class)\s/m.test(code) ? '{\n' + code + '\n}' : code;
 			inertScript.replaceWith(script);
 		});
 	}

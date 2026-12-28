@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- A single field is edited in place: the pencil, save and cancel no longer load the whole page.
+- After a reload of the content, the scripts of the page that declare constants run again without error.
+
 ## 0.1.0 - 2026-12-18
 
 - Folder structure, module descriptor and theme "neutron" based on md, with the Poppins font.
