@@ -49,7 +49,8 @@
 			event.preventDefault();
 			var address = new URL(form.getAttribute('action') || window.location.href, window.location.href);
 			var fields = new FormData(form, event.submitter || undefined);
-			N.reloadContent(address.href, { method: 'POST', body: fields, scrollToTop: true });
+			var stay = form.hasAttribute('data-n-same-address');
+			N.reloadContent(address.href, { method: 'POST', body: fields, scrollToTop: !stay, addToHistory: !stay });
 		});
 	});
 })();
